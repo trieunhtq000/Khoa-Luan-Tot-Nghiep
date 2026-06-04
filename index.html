@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPhone - Hệ Thống Bán Hàng</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo" onclick="goHome()" style="cursor:pointer;">Tech<span class="user-logo-text">Phone</span><span class="admin-logo-text admin-only"> ADMIN</span></div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm tên điện thoại..." onkeyup="applyFilters()">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-icons">
+                <div class="cart-icon user-only" onclick="openCart()"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></div>
+                <div class="cart-icon admin-only" onclick="openAdminOrders()" title="Quản lý tất cả đơn hàng"><i class="fas fa-clipboard-list"></i><span id="admin-order-count" style="background: #f39c12;">0</span></div>
+                <i class="fas fa-user" onclick="handleUserAuth()" title="Tài khoản"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-intro user-only" id="home-hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fas fa-fire"></i> Siêu Sale Trở Lại</span>
+                <h1>Tương lai công nghệ <br> nằm trong tay bạn</h1>
+                <p>Khám phá thế giới smartphone đỉnh cao. Mua sắm an toàn, trả góp 0%, và nhận ngay hàng ngàn ưu đãi độc quyền.</p>
+                <div class="hero-buttons">
+                    <button class="btn-explore" onclick="document.querySelector('#home-main').scrollIntoView({behavior: 'smooth'})">Mua ngay</button>
+                    <button class="btn-secondary-outline" onclick="openRegisterPage()">Đăng ký thành viên</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="/image/shopdunk.png" alt="Smartphone" class="floating-phone">
+            </div>
+        </div>
+    </section>
+
+    <section id="admin-dashboard-banner" class="admin-only admin-flex">
+        <div class="stat-box"><i class="fas fa-box-open" style="color: #3498db;"></i><div><h2 id="stat-products">0</h2><p>Sản Phẩm Đang Bán</p></div></div>
+        <div class="stat-box"><i class="fas fa-shopping-bag" style="color: #f39c12;"></i><div><h2 id="stat-orders">0</h2><p>Tổng Đơn Hàng</p></div></div>
+        <div class="stat-box"><i class="fas fa-users" style="color: #9b59b6;"></i><div><h2 id="stat-users">0</h2><p>Khách Hàng</p></div></div>
+        <div class="stat-box"><i class="fas fa-hand-holding-usd" style="color: #2ecc71;"></i><div><h2 id="stat-revenue">0₫</h2><p>Doanh Thu Dự Kiến</p></div></div>
+    </section>
+
+    <div class="container main-layout" id="home-main">
+        <aside class="filter-sidebar">
+            <h3>Bộ lọc sản phẩm</h3>
+            <div class="filter-group">
+                <h4>Hãng sản xuất</h4>
+                <label><input type="checkbox" class="filter-brand" value="apple" onchange="applyFilters()"> Apple</label>
+                <label><input type="checkbox" class="filter-brand" value="samsung" onchange="applyFilters()"> Samsung</label>
+                <label><input type="checkbox" class="filter-brand" value="xiaomi" onchange="applyFilters()"> Xiaomi</label>
+                <label><input type="checkbox" class="filter-brand" value="oppo" onchange="applyFilters()"> OPPO</label>
+                <label><input type="checkbox" class="filter-brand" value="vivo" onchange="applyFilters()"> Vivo</label>
+                <label><input type="checkbox" class="filter-brand" value="realme" onchange="applyFilters()"> Realme</label>
+                <label><input type="checkbox" class="filter-brand" value="asus" onchange="applyFilters()"> ASUS</label>
+                <label><input type="checkbox" class="filter-brand" value="sony" onchange="applyFilters()"> Sony</label>
+                <label><input type="checkbox" class="filter-brand" value="other" onchange="applyFilters()"> Khác</label>
+            </div>
+            <div class="filter-group" style="margin-bottom: 30px;">
+                <h4>Mức giá</h4>
+                <label><input type="radio" name="price" class="filter-price" value="all" checked onchange="applyFilters()"> Tất cả</label>
+                <label><input type="radio" name="price" class="filter-price" value="under15" onchange="applyFilters()"> Dưới 15 tr</label>
+                <label><input type="radio" name="price" class="filter-price" value="over15" onchange="applyFilters()"> Trên 15 tr</label>
+            </div>
+
+            <div class="admin-only admin-block">
+                <h3 style="color: #e74c3c; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #eee;"><i class="fas fa-cogs"></i> Menu Quản Trị</h3>
+                <button class="btn-secondary" style="width:100%; margin-bottom:10px; text-align:left;" onclick="openAddPage()"><i class="fas fa-plus-circle"></i> Thêm Sản Phẩm Mới</button>
+                <button class="btn-secondary" style="width:100%; margin-bottom:10px; text-align:left;" onclick="openAdminOrders()"><i class="fas fa-clipboard-check"></i> Quản Lý Đơn Hàng</button>
+                <button class="btn-secondary" style="width:100%; margin-bottom:10px; text-align:left; color:#8e44ad; border-color:#8e44ad;" onclick="openManageUsersPage()"><i class="fas fa-users"></i> Quản Lý Người Dùng</button>
+                <button class="btn-secondary" style="width:100%; margin-bottom:10px; text-align:left; color:#e67e22; border-color:#e67e22;" onclick="openAIStats()"><i class="fas fa-robot"></i> Phân Tích Feedback (AI)</button>
+            </div>
+        </aside>
+
+        <section class="products">
+            <h2 class="admin-only admin-block" style="margin-bottom: 20px; color: #2c3e50;">Danh sách Sản phẩm đang bán:</h2>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+    </div>
+    
+    <div id="product-detail-page" class="container" style="display: none; margin-bottom: 50px;">
+        <button class="btn-secondary" onclick="goHome()" style="color: #333; border-color: #333; margin: 20px 0;"><i class="fas fa-arrow-left"></i> Quay lại</button>
+        <div class="detail-container">
+            <div class="detail-image-box"><img id="page-detail-img" src="" alt="Ảnh"></div>
+            <div class="detail-info-box">
+                <h1 id="page-detail-title" style="color: #2c3e50; margin-bottom: 10px; font-size: 32px;">Tên sản phẩm</h1>
+                <p class="price" id="page-detail-price" style="font-size: 28px; margin-bottom: 20px; color: #e74c3c; font-weight: bold;">Giá</p>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #3498db; margin-bottom: 20px;"><p id="page-detail-desc" style="line-height: 1.6; color: #555;">Mô tả...</p></div>
+                <div class="product-options">
+                    <div class="option-group"><p>Màu sắc:</p><div class="option-list" id="detail-color-list"></div></div>
+                    <div class="option-group"><p>Bộ nhớ:</p><div class="option-list" id="detail-storage-list"></div></div>
+                </div>
+                <button class="btn-explore user-only" onclick="addToCart()" style="width: 100%; margin-bottom: 40px; padding: 18px; font-size: 18px;"><i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng</button>
+                
+                <div class="reviews-section" style="border-top: 1px solid #eee; padding-top: 25px;">
+                    <h3 style="font-size: 20px; margin-bottom: 15px;"><i class="fas fa-comments"></i> Đánh giá từ khách hàng</h3>
+                    <div id="reviews-list" style="margin-bottom: 20px;"></div>
+                    <div id="review-form-container" style="display: none; background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #eee;">
+                        <h4 style="margin-bottom: 10px;">Viết đánh giá của bạn</h4>
+                        <select id="review-rating" class="admin-input"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
+                        <textarea id="review-text" class="admin-input" placeholder="Chia sẻ trải nghiệm..." rows="4"></textarea>
+                        <button onclick="submitReview()" class="btn-explore" style="width:100%; border-radius: 5px; margin-top: 10px;">Gửi đánh giá</button>
+                    </div>
+                    <div id="review-warning" class="user-only" style="background: #fdf2e9; border: 1px solid #fadbd8; color: #e74c3c; padding: 15px; border-radius: 5px; margin-top: 10px;">Bạn cần mua sản phẩm này để có thể đánh giá.</div>
+                </div>
+            </div>
+        </div>
+        <div class="related-products user-only" style="margin-top: 50px; border-top: 2px solid #eee; padding-top: 30px;"><h2 style="margin-bottom: 20px; color: #2c3e50;">Các sản phẩm khác</h2><div class="product-grid" id="relatedProductsGrid"></div></div>
+    </div>
+
+    <div id="page-cart-orders" class="container" style="display: none; margin-bottom: 50px;">
+        <button class="btn-secondary" onclick="goHome()" style="color: #333; border-color: #333; margin: 20px 0;"><i class="fas fa-arrow-left"></i> Tiếp tục mua sắm</button>
+        <div class="admin-page-container" style="max-width: 900px; padding: 30px;">
+            <div id="cart-header" class="user-only" style="display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+                <button id="btn-tab-cart" onclick="switchCartTab('cart')" style="flex: 1; padding: 15px; background: #3498db; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px;"><i class="fas fa-shopping-cart"></i> Giỏ Hàng Của Bạn</button>
+                <button id="btn-tab-orders" onclick="switchCartTab('orders')" style="flex: 1; padding: 15px; background: #f1f1f1; color: #333; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px;"><i class="fas fa-box-open"></i> Lịch Sử Đơn Hàng</button>
+            </div>
+            
+            <h2 id="admin-order-title" class="admin-only admin-block" style="color: #e74c3c; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 15px; text-align: left;"><i class="fas fa-clipboard-list"></i> Toàn bộ Đơn hàng hệ thống</h2>
+
+            <div id="tab-cart" class="user-only">
+                <div id="cart-items" style="margin-bottom: 25px;"></div>
+                <div style="background: #fef9e7; padding: 20px; border-radius: 8px; border: 1px solid #f1c40f;">
+                    <h2 style="text-align: right; color: #e74c3c; margin-bottom: 15px; font-size: 24px;">Tổng Thanh Toán: <span id="cart-total">0₫</span></h2>
+                    <h3 style="margin-bottom: 10px; color: #2c3e50;"><i class="fas fa-map-marked-alt"></i> Thông tin giao hàng</h3>
+                    <input type="text" id="customer-name" class="admin-input" placeholder="Họ tên người nhận">
+                    <input type="tel" id="customer-phone" class="admin-input" placeholder="Số điện thoại liên hệ">
+                    <input type="text" id="customer-address" class="admin-input" placeholder="Địa chỉ giao hàng chi tiết">
+                    <button class="btn-explore" onclick="processPayment()" style="width: 100%; border-radius: 5px; margin-top: 20px; font-size: 18px; padding: 18px;"><i class="fas fa-check-circle"></i> ĐẶT HÀNG NGAY</button>
+                </div>
+            </div>
+
+            <div id="tab-orders" style="display: none; text-align: left;">
+                <div id="orders-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-manage-users" class="container" style="display: none; margin-bottom: 50px;">
+        <button class="btn-secondary" onclick="goHome()" style="color: #333; border-color: #333; margin: 20px 0;"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</button>
+        <div class="admin-page-container" style="max-width: 1000px;">
+            <h2 style="color: #8e44ad; margin-bottom: 20px; font-size: 28px;"><i class="fas fa-users-cog"></i> Quản lý người dùng</h2>
+            <div style="overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> Tên Tài Khoản</th>
+                            <th><i class="fas fa-id-card"></i> Họ và Tên</th>
+                            <th><i class="fas fa-phone"></i> Số Điện Thoại</th>
+                            <th><i class="fas fa-map-marker-alt"></i> Địa Chỉ</th>
+                            <th style="text-align: center;"><i class="fas fa-cogs"></i> Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-add-product" class="container" style="display: none; margin-bottom: 50px;">
+        <button class="btn-secondary" onclick="goHome()" style="color: #333; border-color: #333; margin: 20px 0;"><i class="fas fa-arrow-left"></i> Hủy / Quay lại</button>
+        <div class="admin-page-container">
+            <h2 style="color: #8e44ad; margin-bottom: 20px; font-size: 28px;"><i class="fas fa-plus-circle"></i> Thêm Sản Phẩm Mới</h2>
+            <div style="display: flex; gap: 20px;"><div style="flex: 2;"><label class="admin-label">Tên sản phẩm *</label><input type="text" id="new-name" class="admin-input"></div><div style="flex: 1.5;"><label class="admin-label">Giá gốc *</label><input type="number" id="new-price" class="admin-input"></div><div style="flex: 1;"><label class="admin-label" style="color:#e74c3c;">Giảm giá (%)</label><input type="number" id="new-discount" class="admin-input" placeholder="VD: 10" value="0" min="0" max="100" style="border-color:#e74c3c; background:#fdf2e9;"></div></div>
+            <label class="admin-label">Hãng sản xuất</label><select id="new-brand" class="admin-input"><option value="apple">Apple</option><option value="samsung">Samsung</option><option value="xiaomi">Xiaomi</option><option value="oppo">OPPO</option><option value="vivo">Vivo</option><option value="realme">Realme</option><option value="asus">ASUS</option><option value="sony">Sony</option><option value="other">Khác...</option></select>
+            <label class="admin-label">Mô tả sản phẩm</label><textarea id="new-desc" class="admin-input" rows="4"></textarea>
+            <label class="admin-label">Ảnh Đại Diện Chính (Bắt buộc) *</label><input type="file" accept="image/*" class="admin-input" onchange="encodeMainImage(this, 'new-img-base64', 'new-img-preview')"><input type="hidden" id="new-img-base64"><img id="new-img-preview" src="" style="max-height: 150px; display: none; margin-top: 10px; border-radius: 5px; border: 1px solid #ddd; padding: 5px;">
+            <hr style="margin: 30px 0; border:0; border-top:1px dashed #ccc;">
+            <div style="margin-bottom: 25px;"><h4 style="color: #2980b9; margin-bottom: 10px; font-size: 18px;"><i class="fas fa-palette"></i> Cấu hình Màu sắc:</h4><div id="new-color-container"></div><button type="button" class="btn-secondary" onclick="addColorRow('new')">+ Thêm Màu Mới</button></div>
+            <div style="margin-bottom: 25px;"><h4 style="color: #2980b9; margin-bottom: 10px; font-size: 18px;"><i class="fas fa-memory"></i> Cấu hình Bộ nhớ:</h4><div id="new-storage-container"></div><button type="button" class="btn-secondary" onclick="addStorageRow('new')">+ Thêm Bộ Nhớ</button></div>
+            <button class="btn-submit" style="background: #8e44ad; padding: 18px; font-size: 18px; width: 100%; border-radius: 8px;" onclick="addProduct()"><i class="fas fa-save"></i> ĐĂNG BÁN SẢN PHẨM NÀY</button>
+        </div>
+    </div>
+
+    <div id="page-edit-product" class="container" style="display: none; margin-bottom: 50px;">
+        <button class="btn-secondary" onclick="goHome()" style="color: #333; border-color: #333; margin: 20px 0;"><i class="fas fa-arrow-left"></i> Hủy / Quay lại</button>
+        <div class="admin-page-container">
+            <h2 style="color: #f39c12; margin-bottom: 20px; font-size: 28px;"><i class="fas fa-edit"></i> Sửa Thông Tin Sản Phẩm</h2>
+            <input type="hidden" id="edit-id">
+            <div style="display: flex; gap: 20px;"><div style="flex: 2;"><label class="admin-label">Tên sản phẩm *</label><input type="text" id="edit-name" class="admin-input"></div><div style="flex: 1.5;"><label class="admin-label">Giá gốc *</label><input type="number" id="edit-price" class="admin-input"></div><div style="flex: 1;"><label class="admin-label" style="color:#e74c3c;">Giảm giá (%)</label><input type="number" id="edit-discount" class="admin-input" placeholder="VD: 10" min="0" max="100" style="border-color:#e74c3c; background:#fdf2e9;"></div></div>
+            <label class="admin-label">Hãng sản xuất</label><select id="edit-brand" class="admin-input"><option value="apple">Apple</option><option value="samsung">Samsung</option><option value="xiaomi">Xiaomi</option><option value="oppo">OPPO</option><option value="vivo">Vivo</option><option value="realme">Realme</option><option value="asus">ASUS</option><option value="sony">Sony</option><option value="other">Khác...</option></select>
+            <label class="admin-label">Mô tả sản phẩm</label><textarea id="edit-desc" class="admin-input" rows="4"></textarea>
+            <label class="admin-label">Đổi Ảnh Đại Diện Chính (Tùy chọn):</label><input type="file" accept="image/*" class="admin-input" onchange="encodeMainImage(this, 'edit-img-base64', 'edit-img-preview')"><input type="hidden" id="edit-img-base64"><img id="edit-img-preview" src="" style="max-height: 150px; display: none; margin-top: 10px; border-radius: 5px; border: 1px solid #ddd; padding: 5px;">
+            <hr style="margin: 30px 0; border:0; border-top:1px dashed #ccc;">
+            <div style="margin-bottom: 25px;"><h4 style="color: #2980b9; margin-bottom: 10px; font-size: 18px;"><i class="fas fa-palette"></i> Cấu hình Màu sắc:</h4><div id="edit-color-container"></div><button type="button" class="btn-secondary" onclick="addColorRow('edit')">+ Thêm Màu Mới</button></div>
+            <div style="margin-bottom: 25px;"><h4 style="color: #2980b9; margin-bottom: 10px; font-size: 18px;"><i class="fas fa-memory"></i> Cấu hình Bộ nhớ:</h4><div id="edit-storage-container"></div><button type="button" class="btn-secondary" onclick="addStorageRow('edit')">+ Thêm Bộ Nhớ</button></div>
+            <button class="btn-submit" style="background: #f39c12; padding: 18px; font-size: 18px; width: 100%; border-radius: 8px;" onclick="saveEditProduct()"><i class="fas fa-save"></i> LƯU THAY ĐỔI</button>
+        </div>
+    </div>
+
+    <div id="page-login" class="container" style="display: none; margin-bottom: 50px; padding-top: 50px;">
+        <div class="admin-page-container" style="max-width: 450px; text-align: center; margin: auto;">
+            <i class="fas fa-user-circle" style="font-size: 60px; color: #3498db; margin-bottom: 15px;"></i>
+            <h2 style="color: #3498db; margin-bottom: 25px;">Đăng Nhập Hệ Thống</h2>
+            <input type="text" id="login-user" class="admin-input" placeholder="Tên đăng nhập" style="margin-bottom: 15px;">
+            <input type="password" id="login-pass" class="admin-input" placeholder="Mật khẩu" style="margin-bottom: 20px;">
+            <button class="btn-submit" onclick="login()" style="width: 100%; padding: 15px; font-size: 16px; border-radius: 5px;"><i class="fas fa-sign-in-alt"></i> ĐĂNG NHẬP</button>
+            <p style="margin-top: 20px; font-size: 14px;">Chưa có tài khoản? <a href="#" style="color: #e74c3c; font-weight: bold; text-decoration: none;" onclick="openRegisterPage()">Đăng ký ngay</a></p>
+            <hr style="margin: 25px 0; border:0; border-top:1px dashed #ccc;">
+            <button class="btn-secondary" onclick="goHome()" style="width: 100%;"><i class="fas fa-arrow-left"></i> Trở về trang chủ</button>
+        </div>
+    </div>
+
+    <div id="page-register" class="container" style="display: none; margin-bottom: 50px; padding-top: 50px;">
+        <div class="admin-page-container" style="max-width: 450px; text-align: center; margin: auto;">
+            <i class="fas fa-user-plus" style="font-size: 50px; color: #27ae60; margin-bottom: 15px;"></i>
+            <h2 style="color: #27ae60; margin-bottom: 25px;">Tạo Tài Khoản Mới</h2>
+            <input type="text" id="reg-user" class="admin-input" placeholder="Tên đăng nhập mới" style="margin-bottom: 15px;">
+            <input type="password" id="reg-pass" class="admin-input" placeholder="Mật khẩu" style="margin-bottom: 15px;">
+            <input type="password" id="reg-repass" class="admin-input" placeholder="Nhập lại mật khẩu" style="margin-bottom: 20px;">
+            <button class="btn-submit" style="background: #27ae60; width: 100%; padding: 15px; font-size: 16px; border-radius: 5px;" onclick="register()"><i class="fas fa-check-circle"></i> TẠO TÀI KHOẢN</button>
+            <p style="margin-top: 20px; font-size: 14px;">Đã có tài khoản? <a href="#" style="color: #3498db; font-weight: bold; text-decoration: none;" onclick="openLoginPage()">Đăng nhập</a></p>
+            <hr style="margin: 25px 0; border:0; border-top:1px dashed #ccc;">
+            <button class="btn-secondary" onclick="goHome()" style="width: 100%;"><i class="fas fa-arrow-left"></i> Trở về trang chủ</button>
+        </div>
+    </div>
+
+    <div id="page-profile" class="container" style="display: none; margin-bottom: 50px; padding-top: 30px;">
+        <button class="btn-secondary" onclick="goHome()" style="color: #333; border-color: #333; margin-bottom: 20px;"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</button>
+        <div class="admin-page-container" style="max-width: 600px; margin: auto;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-user-shield" style="font-size: 50px; color: #2c3e50; margin-bottom: 10px;"></i>
+                <h2 style="color: #333;">Xin chào, <span id="profile-name" style="color: #e74c3c;">User</span>!</h2>
+            </div>
+            
+            <div class="user-only" style="margin: 20px 0; border-top: 2px solid #eee; padding-top: 20px;">
+                <h3 style="font-size: 18px; margin-bottom: 15px; color: #2980b9;"><i class="fas fa-map-marker-alt"></i> Thông tin giao hàng</h3>
+                <label class="admin-label">Họ và tên</label>
+                <input type="text" id="profile-fullname" class="admin-input" placeholder="Nhập tên để giao hàng">
+                <label class="admin-label">Số điện thoại liên hệ</label>
+                <input type="tel" id="profile-phone" class="admin-input" placeholder="Ví dụ: 0987654321">
+                <label class="admin-label">Địa chỉ nhận hàng</label>
+                <input type="text" id="profile-address" class="admin-input" placeholder="Số nhà, đường, quận/huyện...">
+                <button class="btn-submit" style="background: #2980b9; margin-top: 15px; width: 100%; border-radius: 5px; padding: 12px; font-size: 16px;" onclick="saveProfile()"><i class="fas fa-save"></i> LƯU THÔNG TIN</button>
+            </div>
+            
+            <hr class="user-only" style="margin: 30px 0; border: 0; border-top: 2px solid #eee;">
+            
+            <h3 style="font-size: 18px; margin-bottom: 15px; color: #f39c12;"><i class="fas fa-key"></i> Đổi Mật Khẩu</h3>
+            <div style="background: #fdfaf6; padding: 15px; border-radius: 8px; border: 1px solid #f9e79f;">
+                <input type="password" id="pwd-old" class="admin-input" placeholder="Mật khẩu hiện tại" style="margin-bottom: 10px;">
+                <input type="password" id="pwd-new" class="admin-input" placeholder="Mật khẩu mới" style="margin-bottom: 10px;">
+                <input type="password" id="pwd-renew" class="admin-input" placeholder="Nhập lại mật khẩu mới" style="margin-bottom: 10px;">
+                <button class="btn-submit" style="background: #f39c12; width: 100%; border-radius: 5px; padding: 12px;" onclick="changePassword()"><i class="fas fa-lock"></i> XÁC NHẬN ĐỔI</button>
+            </div>
+
+            <button class="btn-submit" style="background: #e74c3c; margin-top: 30px; width: 100%; border-radius: 5px; padding: 15px; font-size: 16px;" onclick="logout()"><i class="fas fa-sign-out-alt"></i> ĐĂNG XUẤT</button>
+        </div>
+    </div>
+    
+    <div id="modal-ai-stats" class="modal"><div class="modal-content" style="width: 600px; max-width: 95%;"><span class="close" onclick="toggleModal('modal-ai-stats')">&times;</span><h2 style="color: #e67e22; margin-bottom: 10px;"><i class="fas fa-brain"></i> AI Sentiment Analysis</h2><div id="ai-dashboard" style="text-align: left;"></div></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
